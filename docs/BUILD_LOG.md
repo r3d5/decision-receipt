@@ -72,3 +72,12 @@ Promotional Build Week credits are Codex credits rather than OpenAI API credits.
 - ESLint
 - Five Vitest files with ten passing tests
 - Optimized Next.js production build
+
+## July 17, 2026 — Public judge deployment
+
+- Published the licensed source repository at https://github.com/r3d5/decision-receipt.
+- Connected the repository to the production host for future updates.
+- Deployed the public judge build at https://decision-receipt-build-week.vercel.app.
+- Disabled inherited deployment protection so judges do not need an account.
+- Verified HTTP 200 responses for the homepage and capture route.
+- Verified the production receipt-draft endpoint returns labeled deterministic local analysis without API credentials.

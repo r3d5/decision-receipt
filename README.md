@@ -6,6 +6,8 @@ Decision Receipt preserves what someone expected before an outcome was known, th
 
 The product is not a decision adviser. It structures a user's own reasoning, freezes it before hindsight can rewrite it, and later surfaces evidence-backed patterns.
 
+**Live demo:** [decision-receipt-build-week.vercel.app](https://decision-receipt-build-week.vercel.app)
+
 ## Judge-ready experience
 
 The complete product works without accounts, paid services, or API credentials:
@@ -108,6 +110,8 @@ The Playwright flow is available through `pnpm test:e2e` in an environment where
 ## Submission record
 
 - Track: Work & Productivity
+- Live judge URL: https://decision-receipt-build-week.vercel.app
+- Source repository: https://github.com/r3d5/decision-receipt
 - Primary Codex `/feedback` session ID: **Add before submission**
 
 ## License
