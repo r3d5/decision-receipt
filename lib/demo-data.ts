@@ -1,0 +1,100 @@
+import type { Receipt } from "@/lib/schemas";
+
+export const demoReceipts: Receipt[] = [
+  {
+    id: "maya-billing",
+    status: "due",
+    originalInput:
+      "We will use the current payment provider's migration tool. I expect billing data to be moved in ten days because their guide says most migrations take one week.",
+    decision: "Use the payment provider’s migration tool for the billing move",
+    expectedOutcome: "Billing data will be migrated and verified within ten days.",
+    assumptions: [
+      "The migration guide reflects the complexity of our data",
+      "Historical invoices require no manual cleanup",
+    ],
+    disconfirmingSignal: "Migration or verification takes longer than fourteen days.",
+    confidence: 80,
+    reviewDate: "2026-07-14",
+    lockedAt: "2026-06-28T09:20:00.000Z",
+    modelName: "gpt-5.6",
+    promptVersion: "capture-v1",
+  },
+  {
+    id: "maya-analytics",
+    status: "reviewed",
+    originalInput:
+      "We are building custom analytics instead of buying a tool. I expect a usable internal release in two weeks because the event data already exists.",
+    decision: "Build a custom analytics workspace instead of buying a tool",
+    expectedOutcome: "A usable internal analytics release will be ready within two weeks.",
+    assumptions: ["Existing event data is clean enough to use", "The team can avoid migration work"],
+    disconfirmingSignal: "The first internal release takes longer than three weeks.",
+    confidence: 80,
+    reviewDate: "2026-05-22",
+    lockedAt: "2026-05-07T10:10:00.000Z",
+    modelName: "gpt-5.6",
+    promptVersion: "capture-v1",
+    review: {
+      actualOutcome: "The first usable release took five weeks. Cleaning and remapping historical events accounted for most of the delay.",
+      result: "not_met",
+      comparison: "The usable release took five weeks against an expected two weeks, missing the recorded outcome by three weeks.",
+      assumptionFindings: [
+        { assumptionIndex: 0, status: "failed", evidence: "Historical event data required cleaning and remapping." },
+        { assumptionIndex: 1, status: "failed", evidence: "Migration work accounted for most of the delay." },
+      ],
+      lesson: "The estimate assumed existing data was implementation-ready; migration work was the largest source of delay.",
+      reviewedAt: "2026-06-12T14:00:00.000Z",
+    },
+  },
+  {
+    id: "maya-crm",
+    status: "reviewed",
+    originalInput:
+      "We will migrate to the new CRM over one week. The vendor has a direct importer, so I expect the sales team to be working normally by next Monday.",
+    decision: "Move the sales team to the new CRM in a one-week migration",
+    expectedOutcome: "The sales team will work normally in the new CRM within one week.",
+    assumptions: ["The direct importer handles custom fields", "Integration cleanup is minimal"],
+    disconfirmingSignal: "Normal sales work is still disrupted after two weeks.",
+    confidence: 90,
+    reviewDate: "2026-04-20",
+    lockedAt: "2026-04-10T08:40:00.000Z",
+    modelName: "gpt-5.6",
+    promptVersion: "capture-v1",
+    review: {
+      actualOutcome: "The migration took three weeks. Custom field mappings and two downstream integrations required manual cleanup.",
+      result: "not_met",
+      comparison: "Normal work resumed after three weeks rather than the expected one week.",
+      assumptionFindings: [
+        { assumptionIndex: 0, status: "failed", evidence: "Custom field mappings required manual work." },
+        { assumptionIndex: 1, status: "failed", evidence: "Two downstream integrations required cleanup." },
+      ],
+      lesson: "The direct importer reduced transfer work but did not remove custom mapping and integration cleanup.",
+      reviewedAt: "2026-05-01T11:30:00.000Z",
+    },
+  },
+  {
+    id: "maya-launch",
+    status: "reviewed",
+    originalInput:
+      "We are removing two secondary features from launch. I expect this to recover at least one week and let us release by June 3.",
+    decision: "Remove two secondary features from the product launch",
+    expectedOutcome: "The reduced scope will recover at least one week and enable a June 3 release.",
+    assumptions: ["The removed features are not on the critical path", "No new launch blocker appears"],
+    disconfirmingSignal: "The release happens after June 5 or saves less than five working days.",
+    confidence: 70,
+    reviewDate: "2026-06-05",
+    lockedAt: "2026-05-12T13:15:00.000Z",
+    modelName: "gpt-5.6",
+    promptVersion: "capture-v1",
+    review: {
+      actualOutcome: "The product launched on June 3. Removing the two features saved six working days.",
+      result: "met",
+      comparison: "The product launched on the expected date and recovered six working days, exceeding the five-day threshold.",
+      assumptionFindings: [
+        { assumptionIndex: 0, status: "held", evidence: "Removing the features recovered six working days." },
+        { assumptionIndex: 1, status: "held", evidence: "No replacement launch blocker was reported." },
+      ],
+      lesson: "The scope reduction produced the expected schedule gain without introducing a replacement blocker.",
+      reviewedAt: "2026-06-05T15:00:00.000Z",
+    },
+  },
+];
