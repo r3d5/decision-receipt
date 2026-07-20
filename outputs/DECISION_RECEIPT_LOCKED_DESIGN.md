@@ -687,7 +687,7 @@ The final README should identify specific examples rather than claiming that Cod
 - [ ] README explains all three GPT-5.6 calls
 - [ ] Under-three-minute public YouTube demo with audio
 - [ ] Demo explicitly covers both Codex and GPT-5.6 usage
-- [ ] Codex `/feedback` session ID recorded
+- [x] Codex `/feedback` session ID recorded: `019f6110-6eb3-7582-964f-a2b253291473`
 - [ ] Judge test URL and any credentials verified
 - [ ] Supported platform stated: modern desktop and mobile browsers
 - [ ] License present

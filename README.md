@@ -112,7 +112,7 @@ The Playwright flow is available through `pnpm test:e2e` in an environment where
 - Track: Work & Productivity
 - Live judge URL: https://decision-receipt-build-week.vercel.app
 - Source repository: https://github.com/r3d5/decision-receipt
-- Primary Codex `/feedback` session ID: **Add before submission**
+- Primary Codex `/feedback` session ID: `019f6110-6eb3-7582-964f-a2b253291473`
 
 ## License
 
